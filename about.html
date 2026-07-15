@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Ember & Oak restaurant site — built by Mazen Al-Ashbi -->
+<html lang="en">
+<head>
+  <!-- Metadata (Tutorial 1) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn the story behind Ember and Oak, meet our head chef, and find our contact information.">
+  <meta name="author" content="Mazen Mohammed AlAshbi">
+  <title>Ember &amp; Oak | About</title>
+  <!-- Link to CSS files  -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">
+      <a href="index.html">Ember &amp; Oak</a>
+    </div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label">&#9776;</label>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservations.html">Reservations</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="about-wrapper">
+    <h1 class="page-title">Our Story</h1>
+
+    <!-- Floated layout : chef-photo floats left, text wraps around it; clearfix in layout.css -->
+    <section class="chef-section">
+      <img src="images/chef.jpg" alt="Head chef standing beside the wood fired grill" class="chef-photo">
+      <p>
+        Ember &amp; Oak opened with a single wood grill and a stubborn
+        belief that fire is still the best cooking tool ever invented. What
+        started as a weekend pop-up has grown into a full kitchen, but the
+        grill has stayed the center of everything we do. We source
+        vegetables from nearby farms, break down whole animals in house, and
+        finish almost every plate with a pass over the coals.
+      </p>
+      <p>
+        Our head chef trained in wood-fired kitchens across the coast before
+        bringing that style home. The menu changes with the seasons, but the
+        technique never does &mdash; low, slow, and close to the flame.
+      </p>
+    </section>
+
+    <!-- Relative + absolute positioning : quote-mark is absolutely placed inside the relatively positioned quote-box -->
+    <div class="quote-box">
+      <span class="quote-mark">&ldquo;</span>
+      <p>Food is memory. Fire just makes it stick.</p>
+    </div>
+
+    <section class="contact-section">
+      <h2>Contact &amp; Hours</h2>
+      <!-- List formatting with a ::before pseudo-element bullet, see style.css .contact-list li::before -->
+      <ul class="contact-list">
+        <li>123 Fireside Lane, Charlotte, NC 28202</li>
+        <li><a href="tel:+19805550187">(980) 555-0187</a></li>
+        <li>Tuesday &ndash; Sunday, 5:00 PM &ndash; 10:00 PM</li>
+        <li>Closed Mondays</li>
+      </ul>
+      <p class="credit">Website designed and built by Mazen Al-Ashbi.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Ember &amp; Oak. All rights reserved.</p>
+    <p>Charlotte, NC &middot; site by Mazen Al-Ashbi:)</p>
+  </footer>
+
+</body>
+</html>

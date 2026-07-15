@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Ember & Oak restaurant site — built by Mazen Al-Ashbi -->
+<html lang="en">
+<head>
+  <!-- Metadata: charset, responsive viewport, description, author  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ember and Oak is a wood fired grill restaurant serving seasonal dishes cooked over an open flame.">
+  <meta name="author" content="Mazen Mohammed AlAshbi">
+  <title>Ember &amp; Oak | Home</title>
+  <!-- Link to the two CSS files: style.css = formatting, layout.css = layout  -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+  <!-- Sectioning element: header, reused on all four pages -->
+  <header class="site-header">
+    <!-- Grouping element: div -->
+    <div class="logo">
+      <a href="index.html">Ember &amp; Oak</a>
+    </div>
+    <!-- Pulldown menu checkbox/label toggle for mobile nav  -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label">&#9776;</label>
+    <!-- Sectioning element: nav, with navigation list + hypertext links  -->
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservations.html">Reservations</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sectioning element: main -->
+  <main>
+    <!-- Sectioning element: section (hero banner) -->
+    <section class="hero">
+      <!-- Inline image  -->
+      <img src="images/hero.jpg" alt="Flames rising from a wood fired grill" class="hero-image">
+      <!-- Grouping element: div, absolutely positioned over the hero image (see layout.css) -->
+      <div class="hero-content">
+        <h1>Ember &amp; Oak</h1>
+        <p>Wood-fired flavor, done right.</p>
+      </div>
+      <div class="hours-badge">
+        <!-- Text-level element: strong -->
+        <p><strong>Open Today</strong></p>
+        <!-- Character reference: &ndash;  -->
+        <p>5:00 PM &ndash; 10:00 PM</p>
+      </div>
+    </section>
+
+    <section class="welcome">
+      <h2>Welcome</h2>
+      <p>
+        Ember &amp; Oak is built around one simple idea: real fire makes real
+        flavor. Every dish that leaves our kitchen has spent time over
+        smoldering oak, from the vegetables to the mains. Pull up a seat,
+        order a glass of something local, and let the grill do the talking.
+      </p>
+    </section>
+
+    <section class="featured">
+      <h2>From the Grill</h2>
+      <!-- Grouping element: div holding featured-dish inline images, laid out with flexbox  -->
+      <div class="featured-dishes">
+        <img src="images/dish-steak.jpg" alt="Charred ribeye steak with herb butter">
+        <img src="images/dish-salmon.jpg" alt="Cedar plank grilled salmon">
+        <img src="images/dish-vegetables.jpg" alt="Grilled seasonal vegetable platter">
+      </div>
+    </section>
+  </main>
+
+  <!-- Sectioning element: footer, character reference &copy; -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Ember &amp; Oak. All rights reserved.</p>
+    <p>Charlotte, NC &middot; site by Mazen Al-Ashbi</p>
+  </footer>
+
+</body>
+</html>

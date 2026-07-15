@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Ember & Oak restaurant site — built by Mazen Al-Ashbi -->
+<html lang="en">
+<head>
+  <!-- Metadata (Tutorial 1) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse the full food and drink menu at Ember and Oak, organized by appetizers, mains, desserts, and drinks.">
+  <meta name="author" content="Mazen Mohammed AlAshbi">
+  <title>Ember &amp; Oak | Menu</title>
+  <!-- Link to CSS files (Tutorial 1) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+  <!-- Sectioning element: header -->
+  <header class="site-header">
+    <div class="logo">
+      <a href="index.html">Ember &amp; Oak</a>
+    </div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label">&#9776;</label>
+    <!-- Navigation list with hypertext links (Tutorial 1) -->
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservations.html">Reservations</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">Our Menu</h1>
+
+    <!-- Grouping/sectioning element: aside, scrollable via overflow-y in layout.css (Tutorial 3) -->
+    <aside class="specials-box">
+      <h3>Chef&rsquo;s Specials</h3>
+      <ul>
+        <li>Smoked brisket flatbread &ndash; $16</li>
+        <li>Whole grilled trout &ndash; $24</li>
+        <li>Charred peach salad &ndash; $12</li>
+        <li>Oak-smoked mushroom risotto &ndash; $18</li>
+        <li>Bourbon glazed short rib &ndash; $30</li>
+        <li>Roasted beet and goat cheese tart &ndash; $14</li>
+      </ul>
+    </aside>
+
+    <!-- Grid layout section (Tutorial 3): each .menu-category uses .menu-grid, see layout.css -->
+    <section class="menu-category">
+      <h2>Appetizers</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <!-- Inline images throughout the menu grid (Tutorial 1) -->
+          <img src="images/app-flatbread.jpg" alt="Wood fired flatbread with toppings">
+          <h3>Fire Roasted Flatbread</h3>
+          <p class="price">$12</p>
+        </div>
+        <div class="menu-item">
+          <img src="images/app-wings.jpg" alt="Grilled chicken wings">
+          <h3>Smoked Wings</h3>
+          <p class="price">$11</p>
+        </div>
+        <div class="menu-item">
+          <img src="images/app-salad.jpg" alt="Charred greens salad">
+          <h3>Charred Greens</h3>
+          <p class="price">$9</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-category">
+      <h2>Mains</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="images/main-ribeye.jpg" alt="Ember ribeye steak">
+          <h3>Ember Ribeye</h3>
+          <p class="price">$28</p>
+        </div>
+        <div class="menu-item">
+          <img src="images/main-salmon.jpg" alt="Cedar plank salmon">
+          <h3>Cedar Plank Salmon</h3>
+          <p class="price">$24</p>
+        </div>
+        <div class="menu-item">
+          <img src="images/main-chicken.jpg" alt="Roasted half chicken">
+          <h3>Oak Roasted Chicken</h3>
+          <p class="price">$19</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-category">
+      <h2>Desserts</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="images/dessert-brulee.jpg" alt="Smoked creme brulee">
+          <!-- Character references: &egrave; &ucirc; &eacute; (Tutorial 1) -->
+          <h3>Smoked Cr&egrave;me Br&ucirc;l&eacute;e</h3>
+          <p class="price">$8</p>
+        </div>
+        <div class="menu-item">
+          <img src="images/dessert-cookies.jpg" alt="Skillet cookie with ice cream">
+          <h3>Cast Iron Skillet Cookie</h3>
+          <p class="price">$9</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-category">
+      <h2>Drinks</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="images/drink-cocktail.jpg" alt="Smoked old fashioned cocktail">
+          <h3>Smoked Old Fashioned</h3>
+          <p class="price">$13</p>
+        </div>
+        <div class="menu-item">
+          <img src="images/drink-lemonade.jpg" alt="Fresh house lemonade">
+          <h3>House Lemonade</h3>
+          <p class="price">$5</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Ember &amp; Oak. All rights reserved.</p>
+    <p>Charlotte, NC &middot; site by me,Mazen Al-Ashbi</p>
+  </footer>
+
+</body>
+</html>

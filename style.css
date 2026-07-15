@@ -1,0 +1,258 @@
+/* =========================================================
+   Ember & Oak — style.css (FORMATTING stylesheet)
+   Built by Mazen Al-Ashbi
+   Handles color, text, backgrounds, lists, pseudo-classes/
+   elements, contextual/attribute selectors ,
+   plus form validation styling .
+   Page layout rules live in layout.css.
+   ========================================================= */
+
+/* Background and text formatting  */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #1a1a1a;
+  color: #f5f0e8;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Trebuchet MS', Tahoma, sans-serif;
+  color: #e8913a;
+  letter-spacing: 1px;
+}
+
+p {
+  color: #f5f0e8;
+}
+
+/* Pseudo-classes for hypertext links  */
+a:link {
+  color: #e8913a;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #c97a2b;
+}
+
+a:hover {
+  color: #ffb066;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #ffd7a3;
+}
+
+/* Contextual selector: links only inside .logo */
+.logo a:link,
+.logo a:visited {
+  color: #f5f0e8;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* List formatting  */
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Contextual selector: anchors nested inside the nav list */
+.main-nav ul li a {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* Pseudo-element ::after used to draw an animated underline  */
+.main-nav ul li a::after {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 0;
+  background-color: #e8913a;
+  transition: width 0.3s ease;
+}
+
+.main-nav ul li a:hover::after {
+  width: 100%;
+}
+
+.site-footer {
+  background-color: #111111;
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid #e8913a;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+.menu-category h2 {
+  border-bottom: 2px solid #e8913a;
+  padding-bottom: 0.5rem;
+}
+
+.menu-item {
+  background-color: #242424;
+  border: 1px solid #333333;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+/* Pseudo-classes :nth-child and :first-child, plus a contextual selector */
+.menu-item:nth-child(odd) {
+  background-color: #2a2a2a;
+}
+
+.menu-item:first-child {
+  border-top: 3px solid #e8913a;
+}
+
+.menu-item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.price {
+  color: #e8913a;
+  font-weight: bold;
+}
+
+/* List formatting: square markers on the specials list  */
+.specials-box ul {
+  list-style: square inside;
+  padding: 0;
+}
+
+.specials-box li {
+  border-bottom: 1px dotted #444444;
+  padding: 0.4rem 0;
+}
+
+/* Attribute selectors: target each input type individually  */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+select,
+textarea {
+  background-color: #2a2a2a;
+  color: #f5f0e8;
+  border: 1px solid #e8913a;
+  border-radius: 4px;
+  padding: 0.4rem;
+  font-family: inherit;
+}
+
+/* Range slider gets its own attribute selector since it shouldn't take the box styling above  */
+input[type="range"] {
+  width: 100%;
+  accent-color: #e8913a;
+}
+
+/* :focus pseudo-class, used together with :valid/:invalid below to give form feedback */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #ffb066;
+  box-shadow: 0 0 5px rgba(232, 145, 58, 0.7);
+}
+
+/* :valid / :invalid pseudo-classes style fields once the user has typed something  */
+input:not(:placeholder-shown):valid,
+input:not(:placeholder-shown):required:valid {
+  border-color: #7fae6b;
+}
+
+input:not(:placeholder-shown):invalid {
+  border-color: #c9503a;
+}
+
+input[type="submit"],
+input[type="reset"] {
+  background-color: #e8913a;
+  color: #1a1a1a;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input[type="reset"] {
+  background-color: transparent;
+  color: #e8913a;
+  border: 1px solid #e8913a;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+  background-color: #ffb066;
+  color: #1a1a1a;
+}
+
+fieldset {
+  border: 1px solid #e8913a;
+  border-radius: 4px;
+  padding: 1rem 1.25rem 1.25rem 1.25rem;
+  margin: 0;
+}
+
+legend {
+  color: #e8913a;
+  padding: 0 0.5rem;
+}
+
+.quote-mark {
+  color: #e8913a;
+  font-size: 3rem;
+  font-family: Georgia, serif;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  margin: 0;
+}
+
+.hours-badge p {
+  margin: 0.2rem 0;
+  color: #f5f0e8;
+}
+
+/* List formatting, no bullets, with a pseudo-element bullet added back in  */
+.contact-list {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-list li::before {
+  content: "\2022  ";
+  color: #e8913a;
+}
+
+.credit {
+  font-size: 0.85rem;
+  color: #a89e90;
+  font-style: italic;
+}
+
+/* Live clock + countdown text styling  */
+.live-clock,
+.countdown {
+  background-color: #242424;
+  border: 1px solid #e8913a;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  display: inline-block;
+}

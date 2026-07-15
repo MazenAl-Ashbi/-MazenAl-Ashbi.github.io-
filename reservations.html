@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- Ember & Oak restaurant site — built by Mazen Al-Ashbi -->
+<html lang="en">
+<head>
+  <!-- Metadata (Tutorial 1) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserve a table at Ember and Oak. Choose a date, time, party size, and seating preference.">
+  <meta name="author" content="Mazen Mohammed AlAshbi">
+  <title>Ember &amp; Oak | Reservations</title>
+  <!-- Link to CSS files  -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">
+      <a href="index.html">Ember &amp; Oak</a>
+    </div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label">&#9776;</label>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="reservations.html">Reservations</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="reservations-wrapper">
+    <h1 class="page-title">Reserve a Table</h1>
+
+    <!-- Floated element : policy-box floats right of the form, see layout.css -->
+    <aside class="policy-box">
+      <h3>Reservation Policy</h3>
+      <p>
+        Tables are held for 15 minutes past the reserved time. Parties of
+        eight or more should call ahead. Cancellations require 24 hours
+        notice.
+      </p>
+    </aside>
+
+    <!-- Live clock: current day + time, updated every second by script.js  -->
+    <p class="live-clock" id="live-clock">Loading current day and time&hellip;</p>
+
+    <!-- Reservation form: multiple fieldsets, several input types, validation, datalist  -->
+    <form action="submission.html" method="get" class="reservation-form" id="reservation-form">
+
+      <!-- Fieldset 1: guest contact details -->
+      <fieldset class="form-group">
+        <legend>Contact Details</legend>
+
+        <!-- text input, required, with minlength/maxlength validation  -->
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" minlength="2" maxlength="60" required>
+        </div>
+
+        <!-- email input also serves as the "mobile keyboard type" input, since phones show an @ keyboard for type="email"  -->
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <!-- tel input validated with a pattern, plus a title shown on invalid input  -->
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="980-555-0187"
+                 pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Format: 980-555-0187" required>
+        </div>
+      </fieldset>
+
+      <!-- Fieldset 2: date, time, and party details -->
+      <fieldset class="form-group">
+        <legend>Date &amp; Party</legend>
+
+        <!-- date/time input types  -->
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+
+        <!-- time input tied to a datalist of popular reservation times  -->
+        <div class="field">
+          <label for="time">Time</label>
+          <input type="time" id="time" name="time" list="popular-times" required>
+          <datalist id="popular-times">
+            <option value="17:30">
+            <option value="18:00">
+            <option value="19:00">
+            <option value="20:00">
+          </datalist>
+        </div>
+
+        <!-- number spinner  -->
+        <div class="field">
+          <label for="guests">Party Size</label>
+          <input type="number" id="guests" name="guests" min="1" max="12" step="1" value="2" required>
+        </div>
+
+        <!-- range slider  -->
+        <div class="field">
+          <label for="budget">Budget per Guest ($<span id="budget-output">40</span>)</label>
+          <input type="range" id="budget" name="budget" min="15" max="100" step="5" value="40"
+                 oninput="document.getElementById('budget-output').textContent = this.value">
+        </div>
+      </fieldset>
+
+      <!-- Fieldset 3: seating -->
+      <fieldset class="form-group">
+        <legend>Seating</legend>
+
+        <!-- selection list  -->
+        <div class="field">
+          <label for="seating-area">Area of Restaurant</label>
+          <select id="seating-area" name="seating-area">
+            <option value="indoor">Indoor</option>
+            <option value="patio">Patio</option>
+            <option value="bar">Bar</option>
+          </select>
+        </div>
+
+        <!-- radio buttons  -->
+        <div class="field radio-field">
+          <span class="radio-legend">Table Type</span>
+          <label><input type="radio" name="table-type" value="booth" checked> Booth</label>
+          <label><input type="radio" name="table-type" value="high-top"> High-Top</label>
+          <label><input type="radio" name="table-type" value="standard"> Standard</label>
+        </div>
+      </fieldset>
+
+      <!-- Fieldset 4: dietary needs -->
+      <fieldset class="form-group">
+        <legend>Dietary Needs</legend>
+        <!-- checkboxes  -->
+        <input type="checkbox" id="veg" name="dietary" value="vegetarian">
+        <label for="veg">Vegetarian</label>
+        <br>
+        <input type="checkbox" id="gf" name="dietary" value="gluten-free">
+        <label for="gf">Gluten-Free</label>
+        <br>
+        <input type="checkbox" id="nut" name="dietary" value="nut-allergy">
+        <label for="nut">Nut Allergy</label>
+      </fieldset>
+
+      <!-- Fieldset 5: occasion and notes -->
+      <fieldset class="form-group">
+        <legend>Extra Details</legend>
+
+        <!-- text input using a second datalist  -->
+        <div class="field">
+          <label for="occasion">Occasion</label>
+          <input type="text" list="occasions" id="occasion" name="occasion">
+          <datalist id="occasions">
+            <option value="Birthday"></option>
+            <option value="Anniversary"></option>
+            <option value="Business Dinner"></option>
+          </datalist>
+        </div>
+
+        <!-- formatted text area  -->
+        <div class="field">
+          <label for="notes">Special Requests</label>
+          <textarea id="notes" name="notes" rows="4" cols="40" maxlength="300"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- submit and cancel/reset buttons  -->
+      <div class="form-buttons">
+        <input type="submit" value="Reserve Table">
+        <input type="reset" value="Clear Form">
+      </div>
+    </form>
+
+    <!-- Countdown to the chosen reservation date/time, filled in by script.js  -->
+    <p id="countdown" class="countdown"></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Ember &amp; Oak. All rights reserved.</p>
+    <p>Charlotte, NC &middot; site by Mazen Al-Ashbi</p>
+  </footer>
+
+  <!-- JavaScript for this page: current day/time, countdown, alert (Tutorial 9) -->
+  <script src="script.js"></script>
+</body>
+</html>
